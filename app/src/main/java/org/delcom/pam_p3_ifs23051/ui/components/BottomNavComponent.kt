@@ -16,10 +16,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Nature
+import androidx.compose.material.icons.filled.LocalFlorist
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.Nature
+import androidx.compose.material.icons.outlined.LocalFlorist
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -52,19 +52,18 @@ sealed class MenuBottomNav(
     val icon: ImageVector,
     val iconActive: ImageVector,
 ) {
-    object Home : MenuBottomNav(ConstHelper.RouteNames.Home.path, "Home", Icons.Outlined.Home, Icons.Filled.Home)
-    object Plants : MenuBottomNav(ConstHelper.RouteNames.Plants.path, "Plants", Icons.Outlined.Nature, Icons.Filled.Nature)
-    object Profile : MenuBottomNav(ConstHelper.RouteNames.Profile.path, "Profile", Icons.Outlined.Person, Icons.Filled.Person)
+    object Home    : MenuBottomNav(ConstHelper.RouteNames.Home.path,    "Beranda", Icons.Outlined.Home,         Icons.Filled.Home)
+    object Flowers : MenuBottomNav(ConstHelper.RouteNames.Flowers.path, "Bunga",   Icons.Outlined.LocalFlorist, Icons.Filled.LocalFlorist)
+    object Profile : MenuBottomNav(ConstHelper.RouteNames.Profile.path, "Profil",  Icons.Outlined.Person,       Icons.Filled.Person)
 }
 
 @Composable
 fun BottomNavComponent(navController: NavHostController) {
     val items: List<MenuBottomNav> = listOf(
         MenuBottomNav.Home,
-        MenuBottomNav.Plants,
+        MenuBottomNav.Flowers,
         MenuBottomNav.Profile,
     )
-
     val currentRoute = navController.currentDestination?.route
 
     Surface(
@@ -84,29 +83,21 @@ fun BottomNavComponent(navController: NavHostController) {
             modifier = Modifier.height(120.dp),
             tonalElevation = 0.dp
         ) {
-            items.forEachIndexed { _, screen ->
+            items.forEach { screen ->
                 val selected = currentRoute?.contains(screen.route) == true
                 val animatedHeight by animateDpAsState(
                     targetValue = if (selected) 56.dp else 48.dp,
                     label = "navigationHeight"
                 )
-
                 NavigationBarItem(
                     selected = selected,
-                    onClick = {
-                        RouteHelper.to(navController, screen.route, true)
-                    },
+                    onClick = { RouteHelper.to(navController, screen.route, true) },
                     icon = {
                         Column(
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
-                            // Icon dengan efek khusus
-                            NavigationIcon(
-                                selected = selected,
-                                screen = screen,
-                                hasNotification = false
-                            )
+                            NavigationIcon(selected = selected, screen = screen)
                         }
                     },
                     modifier = Modifier
@@ -114,11 +105,11 @@ fun BottomNavComponent(navController: NavHostController) {
                         .padding(vertical = if (selected) 0.dp else 4.dp),
                     alwaysShowLabel = true,
                     colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = MaterialTheme.colorScheme.primary,
-                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                        selectedIconColor   = MaterialTheme.colorScheme.primary,
+                        selectedTextColor   = MaterialTheme.colorScheme.primary,
                         unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
                         unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        indicatorColor = Color.Transparent // Remove default indicator
+                        indicatorColor      = Color.Transparent
                     )
                 )
             }
@@ -133,40 +124,24 @@ fun NavigationIcon(
     screen: MenuBottomNav,
     hasNotification: Boolean = false
 ) {
-    Box(
-        modifier = Modifier.size(48.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        // Background untuk icon yang aktif
+    Box(modifier = Modifier.size(48.dp), contentAlignment = Alignment.Center) {
         if (selected) {
             Box(
                 modifier = Modifier
                     .matchParentSize()
                     .clip(RoundedCornerShape(15.dp))
-                    .background(
-                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f)
-                    )
-                    .border(
-                        width = 1.dp,
-                        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.3f),
-                        shape = CircleShape
-                    )
+                    .background(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.2f))
+                    .border(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.3f), CircleShape)
             )
         }
-
-        // Icon dengan badge jika ada notifikasi
-        BadgedBox(
-            badge = {
-                if (hasNotification && !selected) {
-                    Badge(
-                        modifier = Modifier
-                            .size(8.dp)
-                            .offset(x = 6.dp, y = (-6).dp),
-                        containerColor = MaterialTheme.colorScheme.error
-                    )
-                }
+        BadgedBox(badge = {
+            if (hasNotification && !selected) {
+                Badge(
+                    modifier = Modifier.size(8.dp).offset(x = 6.dp, y = (-6).dp),
+                    containerColor = MaterialTheme.colorScheme.error
+                )
             }
-        ) {
+        }) {
             Icon(
                 imageVector = if (selected) screen.iconActive else screen.icon,
                 contentDescription = screen.title,
@@ -178,40 +153,22 @@ fun NavigationIcon(
     }
 }
 
-@Preview(showBackground = true, name = "Default")
+@Preview(showBackground = true)
 @Composable
 fun PreviewBottomNavComponent() {
     DelcomTheme {
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.background
-        ) {
-            Column(
-                modifier = Modifier
-            ) {
-                BottomNavComponent(
-                    navController = NavHostController(LocalContext.current)
-                )
-            }
+        Surface(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.background) {
+            Column { BottomNavComponent(navController = NavHostController(LocalContext.current)) }
         }
     }
 }
 
-@Preview(showBackground = true, name = "Dark Mode", uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Preview(showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 fun PreviewBottomNavComponentDark() {
     DelcomTheme(darkTheme = true) {
-        Surface(
-            modifier = Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.background
-        ) {
-            Column(
-                modifier = Modifier
-            ) {
-                BottomNavComponent(
-                    navController = NavHostController(LocalContext.current)
-                )
-            }
+        Surface(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.background) {
+            Column { BottomNavComponent(navController = NavHostController(LocalContext.current)) }
         }
     }
 }

@@ -36,164 +36,131 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import org.delcom.pam_p3_ifs23051.data.DummyData
-import org.delcom.pam_p3_ifs23051.data.PlantData
+import org.delcom.pam_p3_ifs23051.data.FlowerData
 import org.delcom.pam_p3_ifs23051.helper.RouteHelper
 import org.delcom.pam_p3_ifs23051.ui.components.BottomNavComponent
 import org.delcom.pam_p3_ifs23051.ui.components.TopAppBarComponent
 import org.delcom.pam_p3_ifs23051.ui.theme.DelcomTheme
 
 @Composable
-fun PlantsScreen(
-    navController: NavHostController,
-) {
-    // Muat data
-    var plants by remember { mutableStateOf(DummyData.getPlantsData()) }
+fun FlowersScreen(navController: NavHostController) {
+    var flowers by remember { mutableStateOf(DummyData.getFlowersData()) }
     var searchQuery by remember { mutableStateOf("") }
-
-    fun onOpen(plantName: String) {
-        RouteHelper.to(
-            navController = navController,
-            destination = "plants/${plantName}"
-        )
-    }
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        // Top App Bar
         TopAppBarComponent(
             navController = navController,
-            title = "Plants", showBackButton = false,
+            title = "Koleksi Bunga",
+            showBackButton = false,
             withSearch = true,
             searchQuery = searchQuery,
             onSearchQueryChange = { query ->
                 searchQuery = query
-                plants = DummyData.getPlantsData().filter {
-                    it.nama
-                        .lowercase()
-                        .contains(query.lowercase())
+                flowers = DummyData.getFlowersData().filter {
+                    it.nama.lowercase().contains(query.lowercase())
                 }
             }
         )
-        // Content
-        Box(
-            modifier = Modifier
-                .weight(1f)
-        ) {
-            PlantsUI(
-                plants = plants,
-                onOpen = ::onOpen
+        Box(modifier = Modifier.weight(1f)) {
+            FlowersUI(
+                flowers = flowers,
+                onOpen = { name ->
+                    RouteHelper.to(navController, "flowers/$name")
+                }
             )
         }
-        // Bottom Nav
         BottomNavComponent(navController = navController)
     }
 }
 
 @Composable
-fun PlantsUI(
-    plants: List<PlantData>,
-    onOpen: (String) -> Unit
-) {
+fun FlowersUI(flowers: List<FlowerData>, onOpen: (String) -> Unit) {
     LazyColumn(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(16.dp),
+        modifier = Modifier.fillMaxSize().padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        items(plants) { plant ->
-            PlantItemUI(
-                plant,
-                onOpen
-            )
+        items(flowers) { flower ->
+            FlowerItemUI(flower, onOpen)
         }
     }
 
-    if(plants.isEmpty()){
+    if (flowers.isEmpty()) {
         Card(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(8.dp),
-            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier.fillMaxWidth().padding(8.dp),
             elevation = CardDefaults.cardElevation(4.dp),
             colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
         ) {
             Text(
-                text = "Tidak ada data!",
+                text = "🌸 Bunga tidak ditemukan",
                 style = MaterialTheme.typography.bodyMedium,
                 textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp)
+                modifier = Modifier.fillMaxWidth().padding(16.dp)
             )
         }
     }
 }
 
 @Composable
-fun PlantItemUI(
-    plant: PlantData,
-    onOpen: (String) -> Unit
-) {
+fun FlowerItemUI(flower: FlowerData, onOpen: (String) -> Unit) {
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(8.dp)
-            .clickable {
-                onOpen(plant.nama)
-            },
+            .padding(vertical = 6.dp)
+            .clickable { onOpen(flower.nama) },
         shape = MaterialTheme.shapes.medium,
         elevation = CardDefaults.cardElevation(4.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(12.dp)
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             Image(
-                painter = painterResource(id = plant.gambar),
-                contentDescription = plant.nama,
+                painter = painterResource(id = flower.gambar),
+                contentDescription = flower.nama,
                 modifier = Modifier
-                    .size(70.dp)
+                    .size(72.dp)
                     .clip(MaterialTheme.shapes.medium),
                 contentScale = ContentScale.Crop
             )
 
             Spacer(modifier = Modifier.width(12.dp))
 
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-            ) {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = plant.nama,
+                    text = flower.nama,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
                 )
-
-                Spacer(modifier = Modifier.height(4.dp))
-
+                Spacer(modifier = Modifier.height(2.dp))
+                // Musim mekar chip kecil
                 Text(
-                    text = plant.deskripsi,
-                    style = MaterialTheme.typography.bodyMedium,
+                    text = "🌿 ${flower.musimMekar}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(bottom = 4.dp)
+                )
+                Text(
+                    text = flower.deskripsi,
+                    style = MaterialTheme.typography.bodySmall,
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
         }
     }
 }
 
-@Preview(showBackground = true, name = "Light Mode")
+@Preview(showBackground = true)
 @Composable
-fun PreviewPlantsUI() {
+fun PreviewFlowersUI() {
     DelcomTheme {
-        PlantsUI(
-            plants = DummyData.getPlantsData(),
-            onOpen = {}
-        )
+        FlowersUI(flowers = DummyData.getFlowersData(), onOpen = {})
     }
 }

@@ -1,78 +1,89 @@
 package org.delcom.pam_p3_ifs23051.data
 
 import org.delcom.pam_p3_ifs23051.R
+
 object DummyData {
-    fun getPlantsData(): List<PlantData> {
+    fun getFlowersData(): List<FlowerData> {
         return listOf(
-            PlantData(
-                nama = "Bawang Merah",
-                gambar = R.drawable.img_bawang_merah,
-                deskripsi = "Bawang merah adalah umbi yang banyak digunakan sebagai bumbu dapur dan memiliki aroma kuat.",
-                manfaat = "Membantu meningkatkan daya tahan tubuh, mengurangi peradangan, dan mendukung kesehatan jantung.",
-                efekSamping = "Dapat menyebabkan iritasi mata dan gangguan pencernaan jika dikonsumsi berlebihan."
+            FlowerData(
+                nama = "Mawar Merah",
+                gambar = R.drawable.img_mawar_merah,
+                deskripsi = "Mawar merah adalah bunga paling ikonik di dunia, dikenal dengan kelopak beludru berwarna merah tua dan aroma yang memikat.",
+                bahasaBunga = "Cinta yang mendalam, hasrat, dan romansa sejati. Memberikan mawar merah berarti mengungkapkan perasaan cinta yang tulus dan tak tergoyahkan kepada seseorang.",
+                asalNegara = "Asia Tengah (kini tersebar di seluruh dunia)",
+                musimMekar = "Musim Semi – Musim Panas"
             ),
-            PlantData(
-                nama = "Bawang Putih",
-                gambar = R.drawable.img_bawang_putih,
-                deskripsi = "Bawang putih merupakan tanaman umbi dengan aroma khas yang sering digunakan sebagai bumbu dasar.",
-                manfaat = "Mendukung kesehatan jantung, membantu meningkatkan imunitas, dan memiliki efek antibakteri alami.",
-                efekSamping = "Dapat menyebabkan bau mulut, mulas, dan iritasi lambung ketika konsumsi berlebih."
+            FlowerData(
+                nama = "Lavender",
+                gambar = R.drawable.img_lavender,
+                deskripsi = "Lavender adalah bunga ungu berbentuk bulir panjang yang terkenal dengan aromanya yang menenangkan dan menyegarkan.",
+                bahasaBunga = "Ketenangan, kesetiaan, dan kemurnian. Lavender juga melambangkan keanggunan diam dan rasa kagum yang tulus terhadap seseorang.",
+                asalNegara = "Mediterania (Prancis, Spanyol)",
+                musimMekar = "Musim Panas (Juni – Agustus)"
             ),
-            PlantData(
-                nama = "Brokoli",
-                gambar = R.drawable.img_brokoli,
-                deskripsi = "Brokoli adalah sayuran hijau yang kaya vitamin, mineral, dan serat.",
-                manfaat = "Membantu detoksifikasi, menjaga kesehatan mata, dan mendukung sistem kekebalan tubuh.",
-                efekSamping = "Dapat menyebabkan kembung dan gas pada beberapa orang."
+            FlowerData(
+                nama = "Bunga Matahari",
+                gambar = R.drawable.img_matahari,
+                deskripsi = "Bunga matahari adalah bunga besar berwarna kuning cerah yang selalu menghadap ke arah matahari, melambangkan keceriaan dan energi.",
+                bahasaBunga = "Kekaguman, kesetiaan, dan kebahagiaan. Bunga matahari melambangkan semangat yang tak pernah padam dan kesetiaan seperti bunga yang selalu mengikuti sinar matahari.",
+                asalNegara = "Amerika Utara",
+                musimMekar = "Musim Panas – Musim Gugur"
             ),
-            PlantData(
-                nama = "Cabai",
-                gambar = R.drawable.img_cabai,
-                deskripsi = "Cabai adalah buah pedas yang sering digunakan untuk menambah rasa pada makanan.",
-                manfaat = "Meningkatkan metabolisme, membantu peredaran darah, dan kaya vitamin C.",
-                efekSamping = "Dapat menyebabkan iritasi lambung, heartburn, dan diare jika terlalu banyak."
+            FlowerData(
+                nama = "Tulip Kuning",
+                gambar = R.drawable.img_tulip_kuning,
+                deskripsi = "Tulip kuning adalah bunga berbentuk cangkir yang elegan dengan warna kuning cerah, simbol kegembiraan dan persahabatan.",
+                bahasaBunga = "Persahabatan yang hangat, kegembiraan, dan harapan baru. Tulip kuning cocok diberikan kepada sahabat sebagai ungkapan rasa syukur dan perhatian.",
+                asalNegara = "Turki (dikembangkan di Belanda)",
+                musimMekar = "Musim Semi (Maret – Mei)"
             ),
-            PlantData(
-                nama = "Kentang",
-                gambar = R.drawable.img_kentang,
-                deskripsi = "Kentang adalah umbi yang menjadi sumber karbohidrat dan energi.",
-                manfaat = "Memberikan energi, mendukung pencernaan, dan kaya vitamin B serta kalium.",
-                efekSamping = "Jika digoreng dapat meningkatkan kalori dan risiko kenaikan berat badan."
+            FlowerData(
+                nama = "Melati",
+                gambar = R.drawable.img_melati,
+                deskripsi = "Melati adalah bunga putih kecil yang beraroma harum sangat kuat. Di Indonesia, melati menjadi bunga nasional yang melambangkan kesucian.",
+                bahasaBunga = "Kesucian, cinta sejati, dan keanggunan. Di berbagai budaya Asia, melati juga melambangkan rasa hormat kepada leluhur dan harapan yang tulus.",
+                asalNegara = "Asia Selatan (India, Indonesia)",
+                musimMekar = "Sepanjang tahun (tropis)"
             ),
-            PlantData(
-                nama = "Kol",
-                gambar = R.drawable.img_kol,
-                deskripsi = "Kol adalah sayuran daun yang banyak digunakan dalam masakan Asia.",
-                manfaat = "Membantu pencernaan, kaya vitamin C dan K, serta menjaga kesehatan kulit.",
-                efekSamping = "Dapat menyebabkan gas dan perut kembung bila dikonsumsi berlebihan."
+            FlowerData(
+                nama = "Krisan",
+                gambar = R.drawable.img_krisan,
+                deskripsi = "Krisan adalah bunga yang memiliki banyak lapisan kelopak dan hadir dalam berbagai warna seperti putih, kuning, merah muda, dan ungu.",
+                bahasaBunga = "Umur panjang, kebahagiaan, dan ketulusan. Di Jepang, krisan melambangkan matahari dan menjadi simbol kerajaan yang agung.",
+                asalNegara = "Tiongkok, Jepang",
+                musimMekar = "Musim Gugur – Musim Dingin"
             ),
-            PlantData(
-                nama = "Terong",
-                gambar = R.drawable.img_terong,
-                deskripsi = "Terong adalah sayuran berwarna ungu atau hijau dengan tekstur lembut.",
-                manfaat = "Membantu mengontrol kadar gula darah, menjaga kesehatan jantung, dan kaya antioksidan.",
-                efekSamping = "Pada beberapa orang dapat menyebabkan alergi ringan atau gangguan pencernaan."
+            FlowerData(
+                nama = "Anggrek Bulan",
+                gambar = R.drawable.img_anggrek,
+                deskripsi = "Anggrek bulan atau Phalaenopsis adalah anggrek paling populer dengan kelopak putih lebar yang menyerupai kupu-kupu terbang.",
+                bahasaBunga = "Kemewahan, keanggunan, dan cinta yang kuat. Anggrek juga melambangkan keindahan yang langka dan apresiasi terhadap keunikan seseorang.",
+                asalNegara = "Indonesia, Filipina, Taiwan",
+                musimMekar = "Musim Dingin – Musim Semi"
             ),
-            PlantData(
-                nama = "Mentimun",
-                gambar = R.drawable.img_mentimun,
-                deskripsi = "Mentimun adalah buah yang kaya air dan sering digunakan sebagai lalapan atau bahan salad.",
-                manfaat = "Membantu hidrasi, menjaga kesehatan kulit, dan mendukung pencernaan.",
-                efekSamping = "Bila terlalu banyak dapat menyebabkan sering buang air kecil atau kembung."
+            FlowerData(
+                nama = "Sakura",
+                gambar = R.drawable.img_sakura,
+                deskripsi = "Sakura atau bunga ceri Jepang adalah bunga merah muda lembut yang mekar serentak di musim semi dan menjadi simbol keindahan fana.",
+                bahasaBunga = "Keindahan yang singkat dan berharga, kelembutan, serta keberanian. Sakura mengajarkan bahwa hal indah tidak perlu abadi untuk memiliki makna yang dalam.",
+                asalNegara = "Jepang",
+                musimMekar = "Musim Semi (Maret – April)"
             ),
-            PlantData(
-                nama = "Tomat",
-                gambar = R.drawable.img_tomat,
-                deskripsi = "Tomat adalah buah yang banyak digunakan dalam masakan dan kaya antioksidan.",
-                manfaat = "Mendukung kesehatan mata, menjaga kesehatan jantung, dan baik untuk kulit.",
-                efekSamping = "Dapat menyebabkan asam lambung meningkat pada beberapa orang."
+            FlowerData(
+                nama = "Dahlia",
+                gambar = R.drawable.img_dahlia,
+                deskripsi = "Dahlia adalah bunga yang memiliki ratusan varietas dengan bentuk kelopak yang beragam, dari sederhana hingga bola kelopak yang sangat lebat.",
+                bahasaBunga = "Komitmen abadi, kekuatan batin, dan kreativitas. Dahlia juga melambangkan keberanian untuk tampil beda dan menonjol di tengah keramaian.",
+                asalNegara = "Meksiko, Amerika Tengah",
+                musimMekar = "Musim Panas – Musim Gugur"
             ),
-            PlantData(
-                nama = "Wortel",
-                gambar = R.drawable.img_wortel,
-                deskripsi = "Wortel adalah sayuran berwarna oranye yang kaya beta-karoten.",
-                manfaat = "Membantu menjaga kesehatan mata, meningkatkan imunitas, dan baik untuk kulit.",
-                efekSamping = "Konsumsi berlebihan dapat membuat kulit agak kekuningan (karotenemia)."
+            FlowerData(
+                nama = "Lily Putih",
+                gambar = R.drawable.img_lily,
+                deskripsi = "Lily putih atau Lilium candidum adalah bunga yang terkenal dengan kelopaknya yang lebar, bersih, dan aroma wangi yang lembut namun khas.",
+                bahasaBunga = "Kemurnian jiwa, kepolosan, dan harapan yang suci. Lily putih sering dikaitkan dengan spiritualitas dan keberkahan dalam berbagai tradisi budaya.",
+                asalNegara = "Mediterania Timur, Asia",
+                musimMekar = "Musim Panas (Juni – Agustus)"
             ),
         )
     }

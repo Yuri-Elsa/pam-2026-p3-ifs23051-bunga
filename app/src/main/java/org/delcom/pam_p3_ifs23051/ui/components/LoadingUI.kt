@@ -45,7 +45,7 @@ fun RippleLoading(
     ) {
         // Center logo
         Image(
-            painter = painterResource(R.drawable.img_kol),
+            painter = painterResource(R.drawable.img_raflesia),
             contentDescription = "Logo",
             modifier = Modifier.size(imageSize)
         )

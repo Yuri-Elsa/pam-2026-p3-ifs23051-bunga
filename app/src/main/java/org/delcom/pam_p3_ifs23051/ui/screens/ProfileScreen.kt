@@ -90,13 +90,13 @@ fun ProfileUI(){
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text = "Abdullah Ubaid",
+                    text = "Yuri Elsa Rona Uli Pakpahan",
                     fontSize = 22.sp,
                     fontWeight = FontWeight.Bold
                 )
 
                 Text(
-                    text = "ifs18005",
+                    text = "ifs23051",
                     fontSize = 16.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -122,7 +122,7 @@ fun ProfileUI(){
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    "Saya adalah seorang developer yang tertarik pada mobile development, backend API, dan berbagai teknologi pengembangan aplikasi. Senang belajar hal baru dan membangun aplikasi yang berguna.",
+                    "Saya merupakan seorang pengembang yang memiliki minat besar pada pengembangan aplikasi mobile, pembuatan backend API, serta beragam teknologi pendukung aplikasi. Saya juga menikmati proses mempelajari hal-hal baru dan menciptakan aplikasi yang bermanfaat.",
                     fontSize = 15.sp
                 )
             }
